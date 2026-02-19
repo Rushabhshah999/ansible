@@ -1,0 +1,5 @@
+# deploy_webserver.yml
+- hosts: localhost
+  connection: local
+  roles:
+    - myrole

@@ -1,0 +1,13 @@
+- hosts: local
+  tasks:
+    - name: Create a directory
+      file:
+        path: /workspace/my_folder/sample.txt
+        state: directory
+        
+- hosts: local
+  tasks:
+    - name: Remove the file
+      file:
+        path: /workspace/my_folder/sample.txt
+        state: absent

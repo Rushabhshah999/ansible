@@ -1,0 +1,43 @@
+- hosts: local
+  vars:
+    numbers:
+      - 1
+      - 2  
+  tasks:
+   - name: Delete a single file
+     file:
+      path: "/workspace/{{ filename  }}.txt"
+      state: absent
+     loop: "{{ numbers }}"
+     loop_control:
+        loop_var: filename
+     tags: deletefile   
+
+   - name: Confirm deletion   
+     debug:
+      msg: "File deleted successfully named as {{ filename  }}"
+     loop: "{{ numbers }}"
+     loop_control:   
+        loop_var: filename     
+     
+   - name: Create a single file
+     file:
+      path: "/workspace/{{ filename }}.txt"
+      state: touch
+     loop: "{{ numbers }}"
+     loop_control:   
+        loop_var: filename
+     tags: createfile         
+
+   - name: Confirm creation
+     debug:
+      msg: "File created successfully named as {{ filename  }}"
+     loop: "{{ numbers }}" 
+     loop_control:   
+        loop_var: filename 
+        
+   - name: Confirm creation
+     file:
+        path: "/workspace/test"
+        state: directory
+     tags: createdirectory

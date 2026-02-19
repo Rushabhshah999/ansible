@@ -1,0 +1,6 @@
+- hosts: local
+  tasks:
+    - name: Copy a file to workspace
+      copy:
+        src: /workspace/source.txt
+        dest: /workspace/copied.txt

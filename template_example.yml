@@ -1,0 +1,7 @@
+- name: Deploy template
+  hosts: all            # or a specific host/group from hosts.ini
+  tasks:
+    - name: Render template file
+      template:
+        src: template.j2
+        dest: /workspace/template_example_created.txt
